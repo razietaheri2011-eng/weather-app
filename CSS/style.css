@@ -4,6 +4,11 @@
     box-sizing: border-box;
 }
 
+@font-face {
+    font-family: Vazirmatn;
+    src: url("../fonts/Vazirmatn-Regular.ttf") format("truetype");
+}
+
 body {
     font-family: Vazirmatn;
     min-height: 100vh;
@@ -12,10 +17,6 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
-}
-
-@font-face {
-    src: url("fonts/Vazirmatn-Regular");
 }
 
 .weather-app {
@@ -30,7 +31,13 @@ body {
             #39c5dc 100%);
 
     position: relative;
-    overflow: visible;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 65px;
 }
 
 .city-selector {
@@ -45,16 +52,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    color: #ffffff;
+    color: white;
     background: rgba(255, 255, 255, 0.12);
-
     border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 12px;
-
     font-family: inherit;
     font-size: 16px;
-
     cursor: pointer;
     transition: 0.3s;
 }
@@ -65,54 +68,44 @@ body {
 
 .city-menu {
     display: none;
-
     position: absolute;
     top: calc(100% + 8px);
     right: 0;
-
     width: 100%;
     padding: 6px;
-
-    background: #ffffff;
+    background: white;
     border-radius: 12px;
-
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-
     z-index: 10;
 }
-
 
 .city-selector.open .city-menu {
     display: block;
 }
 
-
 .city-option {
     width: 100%;
     padding: 12px 15px;
-
     display: block;
-
-    color: #333333;
+    color: #333;
     background: transparent;
-
     border: none;
     border-radius: 8px;
-
     font-family: inherit;
     font-size: 15px;
     text-align: right;
-
     cursor: pointer;
     transition: 0.2s;
 }
-
 
 .city-option:hover {
     background: #e8f5fa;
     color: #1687ad;
 }
 
+.date {
+    text-align: left;
+}
 
 .weather-content {
     display: grid;
@@ -126,7 +119,6 @@ body {
 .current-weather {
     direction: rtl;
 }
-
 
 .forecast-section {
     width: 100%;
@@ -142,10 +134,6 @@ body {
     text-align: right;
 }
 
-.section-title span {
-    margin-left: 8px;
-}
-
 .forecast-list {
     display: flex;
     flex-direction: column;
@@ -153,10 +141,9 @@ body {
 
 .forecast-row {
     display: flex;
-    grid-template-columns: 1fr 60px 1fr 1fr;
     align-items: center;
-    gap: 20px;
     justify-content: space-between;
+    gap: 20px;
     min-height: 67px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     color: rgba(255, 255, 255, 0.85);
@@ -171,9 +158,10 @@ body {
     text-align: right;
 }
 
-.weather-icon {
-    font-size: 20spx;
-    text-align: center;
+.forecast-icon {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
 }
 
 .forecast-max,
@@ -190,10 +178,10 @@ body {
     justify-content: center;
 }
 
-.weather-icon {
-    font-size: 150px;
-    line-height: 1.5;
-    margin-bottom: 15px;
+#weatherIcon img {
+    width: 230px;
+    height: 230px;
+    object-fit: contain;
     filter: drop-shadow(0 8px 5px rgba(0, 0, 0, 0.08));
 }
 
@@ -222,6 +210,83 @@ body {
     white-space: nowrap;
 }
 
-.date {
-    text-align: left;
+.status-message {
+    text-align: center;
+    padding: 35px 15px;
+    font-size: 18px;
+}
+
+.error-message {
+    color: white;
+    background: rgba(120, 0, 0, 0.18);
+    border-radius: 12px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+
+    .weather-app {
+        padding: 35px 20px;
+        min-height: auto;
+    }
+
+    .header {
+        margin-bottom: 40px;
+        gap: 20px;
+    }
+
+    .city-selector {
+        width: 170px;
+    }
+
+    .weather-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .current-weather {
+        grid-row: 1;
+    }
+
+    .forecast-section {
+        padding: 20px 15px;
+    }
+
+    .forecast-row {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    #weatherIcon img {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .header {
+        flex-direction: column;
+    }
+
+    .date {
+        text-align: center;
+    }
+
+    .city-selector {
+        width: 100%;
+    }
+
+    .forecast-row {
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    .forecast-icon {
+        width: 32px;
+        height: 32px;
+    }
 }

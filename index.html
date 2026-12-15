@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Weather App</title>
+
     <link rel="stylesheet" href="CSS/style.css">
     <script src="JS/app.js" defer></script>
 </head>
@@ -13,128 +15,94 @@
 
     <main class="weather-app">
 
-
         <header class="header">
 
-            <p class="date" id="date">
-                سه‌شنبه ۱۴ شهریور
-            </p>
+            <p class="date" id="date"></p>
 
             <div class="city-selector" id="citySelector">
 
-                <button class="city-button" id="cityButton" type="button">
+                <button
+                    class="city-button"
+                    id="cityButton"
+                    type="button"
+                    aria-expanded="false">
+
                     <span id="cityName">تهران</span>
-                    
+
                 </button>
 
                 <div class="city-menu" id="cityMenu">
 
-                    <button class="city-option" type="button" data-city="tehran">
+                    <button
+                        class="city-option"
+                        type="button"
+                        data-city="tehran">
                         تهران
                     </button>
 
-                    <button class="city-option" type="button" data-city="shiraz">
+                    <button
+                        class="city-option"
+                        type="button"
+                        data-city="shiraz">
                         شیراز
                     </button>
 
                 </div>
 
             </div>
-        </header>
+
+        </header> 
+        <p class="status-message" id="loadingMessage" hidden>
+            در حال دریافت اطلاعات آب‌ و هوا...
+        </p>
 
 
-        <section class="weather-content">
+        <p
+            class="status-message error-message"
+            id="errorMessage"
+            role="alert"
+            hidden>
+        </p>
 
 
+        <section class="weather-content" id="weatherContent">
             <section class="forecast-section">
 
                 <h2 class="section-title">
                     پیش‌ بینی روزهای آینده
                 </h2>
 
-                <div class="forecast-list" id="forecastList">
-
-                    <div class="forecast-row">
-                        <span class="forecast-day">چهارشنبه</span>
-                        <img src="icon/Frontend Assignment (1)/Desktop/Cloud 3 zap.svg" alt="" class="forecast-icon">
-                        <span class="forecast-max">۱۸° حداکثر</span>
-                        <span class="forecast-min">۱۲° حداقل</span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span class="forecast-day">پنجشنبه</span>
-                        <img src="icon/Frontend Assignment (2)/Desktop/Cloud little rain.svg" alt=""
-                            class="forecast-icon">
-                        <span class="forecast-max">۱۵° حداکثر</span>
-                        <span class="forecast-min">۱۰° حداقل</span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span class="forecast-day">جمعه</span>
-                        <img src="icon/Frontend Assignment (3)/Desktop/Cloud angled rain.svg" alt=""
-                            class="forecast-icon">
-                        <span class="forecast-max">۱۳° حداکثر</span>
-                        <span class="forecast-min">۷° حداقل</span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span class="forecast-day">شنبه</span>
-                        <img src="icon/Frontend Assignment (4)/Desktop/Cloud mid rain.svg" alt="" class="forecast-icon">
-                        <span class="forecast-max">۹° حداکثر</span>
-                        <span class="forecast-min">۵° حداقل</span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span class="forecast-day">یکشنبه</span>
-                        <img src="icon/Frontend Assignment (5)/Desktop/Sun cloud mid rain.svg" alt=""
-                            class="forecast-icon">
-                        <span class="forecast-max">۱۳° حداکثر</span>
-                        <span class="forecast-min">۱۲° حداقل</span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span class="forecast-day">دوشنبه</span>
-                        <img src="icon/Frontend Assignment (6)/Desktop/Sun cloud hailstone.svg" alt=""
-                            class="forecast-icon">
-                        <span class="forecast-max">۲۴° حداکثر</span>
-                        <span class="forecast-min">۱۷° حداقل</span>
-                    </div>
-
+                <div
+                    class="forecast-list"
+                    id="forecastList">
                 </div>
 
             </section>
+            <section class="current-weather" id="currentWeather">
 
-          <section class="current-weather" id="currentWeather">
+                <div id="weatherIcon"></div>
 
-    <div id="weatherIcon">
-        <img src="icon/Frontend Assignment/Desktop/Sun cloud angled rain.svg" alt="">
-    </div>
+                <h1 class="temperature" id="temperature">
+                    --°
+                </h1>
 
-    <h1 class="temperature" id="temperature">
-        ۱۴°
-    </h1>
+                <p class="weather-description" id="condition">
+                    --
+                </p>
 
-    <p class="weather-description" id="condition">
-        باران ملایم
-    </p>
+                <div class="temperature-details">
 
-    <div class="temperature-details">
+                    <p>
+                        <span id="maxTemp">--°</span>
+                        حداکثر
+                    </p>
+                    <p>
+                        <span id="minTemp">--°</span>
+                        حداقل
+                    </p>
 
-        <p>
-            <span id="maxTemp">۲۱°</span>
-            حداکثر
-        </p>
-
-        <p>
-            <span id="minTemp">۱۷°</span>
-            حداقل
-        </p>
-
-    </div>
-
-</section>
-
-</section>
+                </div>
+            </section>
 
         </section>
 
