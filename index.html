@@ -21,64 +21,96 @@
 
             <div class="city-selector" id="citySelector">
 
-                <button
-                    class="city-button"
-                    id="cityButton"
-                    type="button"
-                    aria-expanded="false">
+                <button class="city-button" id="cityButton" type="button" aria-expanded="false">
 
-                    <span id="cityName">تهران</span>
 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-map-pin preview-icon">
+                        <path
+                            d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span id="cityName">شیراز،فارس</span>
                 </button>
 
                 <div class="city-menu" id="cityMenu">
 
-                    <button
-                        class="city-option"
-                        type="button"
-                        data-city="tehran">
-                        تهران
+                    <button class="city-option" type="button" data-city="shiraz">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-map-pin preview-icon">
+                            <path
+                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span class="option-city">شیراز،فارس
+                        </span>
+
                     </button>
 
-                    <button
-                        class="city-option"
-                        type="button"
-                        data-city="shiraz">
-                        شیراز
+                    <button class="city-option" type="button" data-city="shirvan">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-map-pin preview-icon">
+                            <path
+                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span class="option-city">شیروان،خراسان شمالی</span>
+
+                    </button>
+
+                    <button class="city-option" type="button" data-city="shirgah">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-map-pin preview-icon">
+                            <path
+                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span class="option-city">شیرگاه،مازندران</span>
+                    </button>
+
+                    <button class="city-option" type="button" data-city="shiroud">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-map-pin preview-icon">
+                            <path
+                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span class="option-city">شیرود،مازندران</span>
+
                     </button>
 
                 </div>
 
             </div>
 
-        </header> 
+        </header>
+
         <p class="status-message" id="loadingMessage" hidden>
             در حال دریافت اطلاعات آب‌ و هوا...
         </p>
 
-
-        <p
-            class="status-message error-message"
-            id="errorMessage"
-            role="alert"
-            hidden>
+        <p class="status-message error-message" id="errorMessage" role="alert" hidden>
         </p>
 
-
         <section class="weather-content" id="weatherContent">
+
             <section class="forecast-section">
 
                 <h2 class="section-title">
-                    پیش‌ بینی روزهای آینده
+                    پیش‌بینی روزهای آینده
                 </h2>
 
-                <div
-                    class="forecast-list"
-                    id="forecastList">
+                <div class="forecast-list" id="forecastList">
                 </div>
 
             </section>
-            <section class="current-weather" id="currentWeather">
+
+            <section class="current-weather">
 
                 <div id="weatherIcon"></div>
 
@@ -96,12 +128,14 @@
                         <span id="maxTemp">--°</span>
                         حداکثر
                     </p>
+
                     <p>
                         <span id="minTemp">--°</span>
                         حداقل
                     </p>
 
                 </div>
+
             </section>
 
         </section>
